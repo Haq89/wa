@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>😈 Walentynka 😈</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle, #1a0000, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    color: white;
+    font-size: 3em;
+    margin-bottom: 30px;
+}
+
+button {
+    font-size: 1.5em;
+    padding: 15px 40px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes {
+    background: crimson;
+    color: white;
+}
+
+#no {
+    background: #333;
+    color: white;
+    position: absolute;
+}
+
+#result {
+    display: none;
+    text-align: center;
+}
+
+#result img {
+    max-width: 360px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px crimson;
+}
+
+/* ❤️ SERCA */
+.heart {
+    position: fixed;
+    font-size: 24px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* 🔥 OGIEŃ */
+.fire {
+    position: fixed;
+    width: 10px;
+    height: 20px;
+    background: orange;
+    border-radius: 50%;
+    animation: fireAnim 1s infinite alternate;
+}
+
+@keyframes fireAnim {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(1.6); opacity: 0.4; }
+}
+
+/* 😈 TEKST FULLSCREEN */
+#evilText {
+    position: fixed;
+    inset: 0;
+    background: black;
+    color: crimson;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    font-size: 4em;
+    font-weight: bold;
+    text-align: center;
+    z-index: 999;
+    animation: pulse 0.4s infinite alternate;
+}
+
+@keyframes pulse {
+    from { opacity: 1; }
+    to { opacity: 0.7; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="question">
+    <h1>Czy zostaniesz moją walentynką? 😈</h1>
+    <button id="yes">TAK 🔥</button>
+    <button id="no">NIE 😏</button>
+</div>
+
+<div id="result">
+    <img src="walentynki.jpg" alt="zdjęcie">
+</div>
+
+<div id="evilText">
+    I TAK NIE MIAŁAŚ WYBORU 😈🔥❤️
+</div>
+
+<audio id="music" src="kiss.mp3"></audio>
+
+<script>
+const noBtn = document.getElementById('no');
+const yesBtn = document.getElementById('yes');
+const question = document.getElementById('question');
+const result = document.getElementById('result');
+const music = document.getElementById('music');
+const evilText = document.getElementById('evilText');
+
+// 😈 NIE ucieka od startu
+setInterval(() => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+}, 700);
+
+// ❤️ SERCA
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.bottom = '0';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+}
+
+// 🔥 OGIEŃ
+function createFire() {
+    const fire = document.createElement('div');
+    fire.className = 'fire';
+    fire.style.left = Math.random() * 100 + 'vw';
+    fire.style.bottom = '0';
+    document.body.appendChild(fire);
+    setTimeout(() => fire.remove(), 1000);
+}
+
+// 🔥💘 AKCJA
+yesBtn.addEventListener('click', () => {
+    question.style.display = 'none';
+    result.style.display = 'block';
+
+    music.currentTime = 0;
+    music.play();
+
+    setInterval(createHeart, 200);
+    setInterval(createFire, 100);
+
+    // 😈 FULLSCREEN TEKST po 6s
+    setTimeout(() => {
+        evilText.style.display = 'flex';
+
+        // znika po 4s
+        setTimeout(() => {
+            evilText.style.display = 'none';
+        }, 4000);
+
+    }, 6000);
+});
+</script>
+
+</body>
+</html>
